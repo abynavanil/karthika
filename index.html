@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Karthika</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(135deg, #f7efe5, #ead7d7);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3a3a3a;
+      text-align: center;
+      overflow-x: hidden;
+      padding: 20px 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .screen {
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      opacity: 1;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: clamp(1rem, 4vw, 1.1rem);
+      line-height: 1.6;
+    }
+
+    .tap {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    .music-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      border: none;
+      background-color: #c8a2a2;
+      color: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .music-btn:hover {
+      background-color: #b58c8c;
+    }
+
+    .placeholder-img {
+      width: 100%;
+      max-width: 300px;
+      height: 200px;
+      background-color: #e0caca;
+      border-radius: 15px;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a6b6b;
+      font-style: italic;
+      border: 2px dashed #b58c8c;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .placeholder-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* Beat Me Animation Styles */
+    #beatMeZone {
+      font-size: 5rem;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.1s;
+      user-select: none;
+      margin: 20px 0;
+    }
+
+    #beatMeZone.hit {
+      animation: shake 0.2s ease-in-out;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      10% { transform: translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: translate(-3px, 0px) rotate(1deg); }
+      30% { transform: translate(3px, 2px) rotate(0deg); }
+      40% { transform: translate(1px, -1px) rotate(1deg); }
+      50% { transform: translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      70% { transform: translate(3px, 1px) rotate(-1deg); }
+      80% { transform: translate(-1px, -1px) rotate(1deg); }
+      90% { transform: translate(1px, 2px) rotate(0deg); }
+      100% { transform: translate(1px, -2px) rotate(-1deg); }
+    }
+
+    .hit-text {
+      position: absolute;
+      color: #ff4d4d;
+      font-weight: bold;
+      pointer-events: none;
+      animation: floatUp 0.6s ease-out forwards;
+      font-size: 1.2rem;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-50px); }
+    }
+
+    .video-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Media Queries for fine-tuning */
+    @media (max-width: 480px) {
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .music-btn {
+        width: 100%;
+        max-width: 250px;
+      }
+      .placeholder-img {
+        max-height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Screen 1 -->
+    <div id="screen1" class="screen active">
+      <h1>Hi Karthikaaaa</h1>
+      <div class="tap">tap anywhere</div>
+    </div>
+
+    <!-- Screen 2 -->
+    <div id="screen2" class="screen">
+      <div class="placeholder-img">
+        <img src="IMG_9300 (1).jpg" alt="Apology">
+      </div>
+      <p>
+        Karthika, I’m really sorry that I wasn’t available for you when you needed me and for making you stay up late.
+It was genuinely my mistake. I’m not here to make excuses or justify anything.
+I’m sorry for making you regret the beautiful moments we shared. That was never my intention.
+You were the best thing that happened to me in 2025, and I want to be with you for as long as I can.
+I love you.<br /><br />
+        I want to do better, and I hope I get the chance to show that.
+      </p>
+
+      <div class="btn-group">
+        <button class="music-btn" style="margin-top:0;" id="musicAction">Play music</button>
+        <button class="music-btn" style="margin-top:0; background-color: #d19494;" id="goToBeatMe">Beat me (if still angry)</button>
+        <button class="music-btn" style="margin-top:0; background-color: #a2c8a2;" id="acceptApology">Please accept my apology</button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Beat Me Interaction -->
+    <div id="screen4" class="screen">
+      <h1>Vent your anger here! 😤</h1>
+      <p>Click on me to release your frustration!</p>
+      <div style="position: relative;">
+        <div id="beatMeZone">🙇‍♂️</div>
+      </div>
+      <p id="beatMeStatus">Hits taken: 0</p>
+      <div id="forgiveAfterBeat" style="display:none;">
+        <p>Okay, I've been beaten enough! 😂 Forgive me now?</p>
+        <button class="music-btn" id="beatMeDone" style="background-color: #a2c8a2;">Fine, I'm done!</button>
+      </div>
+    </div>
+
+    <!-- Screen 3 -->
+    <div id="screen3" class="screen">
+      <h1>Thank You 💌</h1>
+      <div class="placeholder-img" style="max-width: 400px; height: 300px;">
+        <img src="IMG_9109 2.jpg" alt="Our Image">
+      </div>
+      <p>This means the world to me. This means the world to me, and I promise you that you won’t regret your decision.
+I could never hurt or betray you.
+You are everything I’ve ever wished for—the kind of woman I would proudly tell my parents about.
+You are something truly special, Karthikaaaa.
+I need you more than you might realize, even if I don’t always express it well.
+I want to be with you for the amazing person you are today, and for everything you will become in the future.
+I love you..</p>
+      <button class="music-btn" id="goToVideo" style="background-color: #bb94d1;">Dream ✨</button>
+    </div>
+
+    <!-- Screen 5: Video Screen -->
+    <div id="screen5" class="screen">
+      <h1>Our Dream 💭</h1>
+      <div class="video-container">
+        <video id="dreamVideo" controls>
+          <source src="IMG_9103 (1).mov" type="video/quicktime">
+          <source src="IMG_9103 (1).mov" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p>I can't wait to make more memories with you.</p>
+      <button class="music-btn" id="backToFinal">Back</button>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="khoj.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const screen3 = document.getElementById("screen3");
+    const screen4 = document.getElementById("screen4");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicAction");
+    const acceptBtn = document.getElementById("acceptApology");
+    const beatMeBtn = document.getElementById("goToBeatMe");
+    const beatMeZone = document.getElementById("beatMeZone");
+    const beatMeStatus = document.getElementById("beatMeStatus");
+    const beatMeDone = document.getElementById("beatMeDone");
+    const forgiveDiv = document.getElementById("forgiveAfterBeat");
+
+    let hitCount = 0;
+    const ouchTexts = ["Ouch!", "Hey!", "My head!", "Ow!", "Stop it!", "Softly!", "Okay okay!", "Mean!", "I deserved that!"];
+
+    document.body.addEventListener("click", (e) => {
+      if (screen1.classList.contains("active")) {
+        screen1.classList.remove("active");
+        setTimeout(() => {
+          screen2.classList.add("active");
+        }, 300);
+      }
+    });
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (music.paused) {
+        music.volume = 0.4;
+        music.play();
+        musicBtn.textContent = "Stop music";
+      } else {
+        music.pause();
+        musicBtn.textContent = "Play music";
+      }
+    });
+
+    beatMeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      screen2.classList.remove("active");
+      setTimeout(() => {
+        screen4.classList.add("active");
+      }, 300);
+    });
+
+    beatMeZone.addEventListener("click", (e) => {
+      hitCount++;
+      beatMeStatus.textContent = `Hits taken: ${hitCount}`;
+      
+      // Animation
+      beatMeZone.classList.remove("hit");
+      void beatMeZone.offsetWidth; // Trigger reflow
+      beatMeZone.classList.add("hit");
+
+      // Floating text
+      const text = document.createElement("div");
+      text.className = "hit-text";
+      text.textContent = ouchTexts[Math.floor(Math.random() * ouchTexts.length)];
+      text.style.left = `${e.clientX - 20}px`;
+      text.style.top = `${e.clientY - 20}px`;
+      document.body.appendChild(text);
+      setTimeout(() => text.remove(), 600);
+
+      if (hitCount >= 5) {
+        forgiveDiv.style.display = "block";
+      }
+    });
+
+    beatMeDone.addEventListener("click", () => {
+      screen4.classList.remove("active");
+      setTimeout(() => {
+        screen2.classList.add("active");
+      }, 300);
+    });
+
+    const dreamBtn = document.getElementById("goToVideo");
+    const backBtn = document.getElementById("backToFinal");
+    const screen5 = document.getElementById("screen5");
+    const video = document.getElementById("dreamVideo");
+
+    acceptBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      screen2.classList.remove("active");
+      setTimeout(() => {
+        screen3.classList.add("active");
+      }, 300);
+    });
+
+    dreamBtn.addEventListener("click", () => {
+      screen3.classList.remove("active");
+      setTimeout(() => {
+        screen5.classList.add("active");
+        // Pause background music if video starts playing
+        music.pause();
+        musicBtn.textContent = "Play music";
+      }, 300);
+    });
+
+    backBtn.addEventListener("click", () => {
+      video.pause();
+      screen5.classList.remove("active");
+      setTimeout(() => {
+        screen3.classList.add("active");
+      }, 300);
+    });
+  </script>
+
+</body>
+</html>
